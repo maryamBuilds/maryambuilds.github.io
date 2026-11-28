@@ -757,3 +757,78 @@ footer {
         padding-top: 20px;
     }
 }
+/* ------------------------------------------------
+   Additions: links, photos, gallery (same theme)
+------------------------------------------------ */
+
+.project-link {
+    align-self: flex-start;
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    margin-top: 22px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.project-link:hover {
+    color: var(--accent-dark);
+}
+
+.project-highlight {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.project-image,
+.item-image {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 25px;
+}
+
+.project-image img,
+.item-image img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border: 1px solid var(--border);
+}
+
+.item-image {
+    max-width: 420px;
+    margin-top: 18px;
+    margin-bottom: 0;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.gallery-grid figure {
+    margin: 0;
+}
+
+.gallery-grid img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 1px solid var(--border);
+}
+
+.gallery-grid figcaption {
+    margin-top: 8px;
+    color: var(--muted-text);
+    font-size: 14px;
+}
+
+.list-item ul {
+    margin: 10px 0 0;
+    padding-left: 20px;
+    color: var(--muted-text);
+}
