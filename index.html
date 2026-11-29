@@ -1,745 +1,268 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sajda Maryam | Computer Science Student</title>
+<meta name="description" content="Sajda Maryam — CS undergrad building human-centred AI. 1st place, Alibaba Cloud AI Hackathon Pakistan 2026." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0c0a14;
+    --surface: #15121f;
+    --text: #e9e6f2;
+    --muted: #9a94ad;
+    --accent: #c084fc;
+    --accent-2: #e879f9;
+    --line: #262136;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #fbfaff;
+      --surface: #f2eefb;
+      --text: #1b1626;
+      --muted: #645d75;
+      --accent: #8b2fd9;
+      --accent-2: #b5179e;
+      --line: #e3ddf0;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 680px; margin: 0 auto; padding: 72px 24px 40px; }
+  a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); transition: color .2s, border-color .2s; }
+  a:hover { color: var(--accent); border-color: var(--accent); }
+  b, strong { font-weight: 600; color: var(--text); }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  /* Header */
+  header { display: flex; align-items: center; gap: 22px; margin-bottom: 28px; }
+  .avatar {
+    width: 84px; height: 84px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    padding: 3px; position: relative;
+  }
+  .avatar img, .avatar span {
+    width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block;
+    background: var(--surface);
+  }
+  .avatar span {
+    display: grid; place-items: center; font-weight: 700; font-size: 26px; color: var(--accent);
+  }
+  h1 { font-family: "Newsreader", serif; font-size: 38px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; }
+  .role { color: var(--muted); font-size: 15px; margin-top: 4px; }
+  .role .cursor { color: var(--accent); animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
 
-    <meta name="description"
-        content="Portfolio of Sajda Maryam, a Computer Science student at MNS University of Agriculture, Multan, and 1st place winner at Alibaba Cloud AI Hackathon Pakistan 2026.">
+  .links { display: flex; align-items: center; gap: 14px; margin-bottom: 36px; }
+  .links a { border: none; color: var(--muted); display: inline-flex; transition: color .2s, transform .2s; }
+  .links a:hover { color: var(--accent); transform: translateY(-2px); }
+  .links svg { width: 20px; height: 20px; fill: currentColor; }
+  .links .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--muted); opacity: .6; }
 
-    <title>Sajda Maryam | Computer Science Student</title>
+  .intro { font-size: 17px; color: var(--muted); }
+  .intro b { color: var(--text); }
 
-    <link rel="stylesheet" href="style.css">
+  /* Sections */
+  section { margin-top: 56px; }
+  h2 {
+    font-family: "Newsreader", serif; font-size: 25px; font-weight: 500;
+    color: var(--text); margin-bottom: 14px;
+  }
+  h2::after { content: "."; color: var(--accent); }
+
+  .item { padding: 14px 0; border-top: 1px solid var(--line); }
+  .item:last-child { border-bottom: 1px solid var(--line); }
+  .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .item-title { font-family: "Newsreader", serif; font-weight: 500; font-size: 19px; }
+  .tag { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); }
+  .tag.win { color: var(--accent-2); }
+  .item p { color: var(--muted); font-size: 15px; margin-top: 2px; }
+  .item .actions { margin-top: 6px; display: flex; gap: 16px; font-size: 13px; }
+  .item .actions a { font-family: "JetBrains Mono", monospace; color: var(--accent); border: none; }
+  .item .actions a:hover { text-decoration: underline; }
+
+  .skills { display: grid; grid-template-columns: 130px 1fr; row-gap: 10px; column-gap: 16px; font-size: 15px; }
+  .skills dt { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--muted); padding-top: 2px; }
+  .skills dd { color: var(--text); }
+
+  .list { list-style: none; }
+  .list li { padding-left: 20px; position: relative; color: var(--muted); font-size: 15px; margin-bottom: 8px; }
+  .list li::before { content: "▹"; position: absolute; left: 0; color: var(--accent); }
+
+  footer { margin-top: 72px; text-align: center; color: var(--muted); font-size: 13px; }
+  footer .mono { color: var(--accent); }
+  .skyline { display: block; width: 100%; height: auto; margin-top: 28px; opacity: .9; }
+
+  /* Fade-in */
+  .reveal { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .role .cursor { animation: none; }
+  }
+
+  @media (max-width: 560px) {
+    main { padding-top: 48px; }
+    header { flex-direction: column; align-items: flex-start; gap: 14px; }
+    h1 { font-size: 26px; }
+    .skills { grid-template-columns: 1fr; row-gap: 2px; }
+    .skills dd { margin-bottom: 10px; }
+  }
+</style>
 </head>
-
 <body>
-
-    <!-- Navigation -->
-    <header class="site-header">
-        <div class="nav-container">
-            <a class="logo" href="#home">SM</a>
-
-            <nav aria-label="Main navigation">
-                <a href="#about">About</a>
-                <a href="#projects">Projects</a>
-                <a href="#experience">Experience</a>
-                <a href="#achievements">Achievements</a>
-                <a href="#skills">Skills</a>
-                <a href="#contact">Contact</a>
-            </nav>
-        </div>
-    </header>
-
-    <main>
-
-        <!-- Introduction -->
-        <section class="hero" id="home">
-            <div class="hero-content">
-
-                <div class="hero-text">
-                    <p class="eyebrow">
-                        Computer Science Student · Multan, Pakistan
-                    </p>
-
-                    <h1>
-                        Sajda<br>
-                        <span>Maryam</span>
-                    </h1>
-
-                    <p class="hero-statement">
-                        Building AI-assisted, human-centred software.
-                        1st place, Alibaba Cloud AI Hackathon Pakistan 2026.
-                    </p>
-
-                    <div class="hero-links">
-                        <a href="https://github.com/maryamBuilds" target="_blank" rel="noopener noreferrer">
-                            View GitHub
-                        </a>
-
-                        <a href="https://www.linkedin.com/in/sajda-maryam-a003b5365" target="_blank" rel="noopener noreferrer">
-                            LinkedIn
-                        </a>
-
-                        <a href="Sajda-Maryam-CV.pdf" download>
-                            Download CV
-                        </a>
-
-                        <a href="mailto:sajdamaryam6@gmail.com">
-                            Send an Email
-                        </a>
-                    </div>
-                </div>
-
-                <div class="photo-wrapper">
-                    <div class="photo-background"></div>
-
-                    <img src="SajdaMaryam.jpeg" alt="Portrait of Sajda Maryam" class="profile-photo">
-                </div>
-
-            </div>
-        </section>
-
-        <!-- About -->
-        <section class="content-section" id="about">
-            <div class="section-label">
-                <p>Profile</p>
-            </div>
-
-            <div class="section-content">
-                <h2>About Me</h2>
-
-                <p class="large-text">
-                    I am a Computer Science undergraduate at MNS University
-                    of Agriculture, Multan, interested in intelligent, secure
-                    and human-centred computing systems.
-                </p>
-
-                <p>
-                    My interests lie in Data Science, Artificial Intelligence
-                    and Human-Computer Interaction. I have experience in
-                    collaborative software development, AI-integrated
-                    applications, IoT prototyping and academic research
-                    writing. I am a Pakistan Science Foundation national
-                    scholar and led my team to 1st place at the Alibaba Cloud
-                    AI Hackathon Pakistan 2026.
-                </p>
-            </div>
-        </section>
-
-        <!-- Education -->
-        <section class="content-section" id="education">
-            <div class="section-label">
-                <p>Education</p>
-            </div>
-
-            <div class="section-content">
-                <h2>Education</h2>
-
-                <div class="list-item">
-                    <div>
-                        <h3>BS Computer Science</h3>
-
-                        <p>
-                            MNS University of Agriculture, Multan, Institute
-                            of Computing. CGPA: 3.69 / 4.00.
-                        </p>
-
-                        <p>
-                            Relevant coursework: Programming Fundamentals,
-                            Object-Oriented Programming, Data Structures,
-                            Linear Algebra, Computer Organization and Assembly
-                            Language, Computer Networks, Software Engineering,
-                            Quantitative Reasoning.
-                        </p>
-                    </div>
-
-                    <p class="organization">2025 – 2029 (Expected)</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects -->
-        <section class="content-section" id="projects">
-            <div class="section-label">
-                <p>Selected Work</p>
-            </div>
-
-            <div class="section-content">
-                <h2>Projects</h2>
-
-                <div class="projects-grid">
-
-                    <!-- EduInsight AI -->
-                    <article class="project-card">
-                        <p class="project-course">
-                            Alibaba Cloud AI Hackathon · <span class="project-highlight">1st Place</span>
-                        </p>
-
-                        <figure class="project-image">
-                            <img src="images/eduinsight.png" alt="EduInsight AI dashboard"
-                                onerror="this.closest('figure').remove()">
-                        </figure>
-
-                        <h3>EduInsight AI</h3>
-
-                        <p>
-                            An AI-assisted multilingual student feedback and
-                            institutional action-tracking platform. As team
-                            lead of a two-member team, I integrated sentiment
-                            analysis, summarisation, topic extraction and
-                            feedback classification using a language model
-                            API, and contributed to role-based dashboards and
-                            follow-up workflows. Won 1st Position in the
-                            Education Track.
-                        </p>
-
-                        <a class="project-link" href="https://github.com/maryamBuilds/EduInSight" target="_blank"
-                            rel="noopener noreferrer">View on GitHub</a>
-
-                        <div class="project-tags">
-                            <span>React</span>
-                            <span>TypeScript</span>
-                            <span>Vite</span>
-                            <span>Supabase</span>
-                            <span>PostgreSQL</span>
-                            <span>Groq API</span>
-                            <span>Qwen</span>
-                            <span>Vercel</span>
-                        </div>
-                    </article>
-
-                    <!-- SmartBatti -->
-                    <article class="project-card">
-                        <p class="project-course">
-                            CATCH_VR Bootcamp · GIK Institute
-                        </p>
-
-                        <figure class="project-image">
-                            <img src="images/smartbatti.jpg" alt="SmartBatti Arduino prototype"
-                                onerror="this.closest('figure').remove()">
-                        </figure>
-
-                        <h3>SmartBatti</h3>
-
-                        <p>
-                            A real-time smart lighting digital twin. An
-                            Arduino-based prototype uses an LDR sensor to
-                            detect ambient light and control an LED, while a
-                            live web dashboard mirrors the physical system
-                            through USB serial communication, showing sensor
-                            readings and lighting state in real time.
-                        </p>
-
-                        <div class="project-tags">
-                            <span>Arduino</span>
-                            <span>LDR Sensor</span>
-                            <span>LED</span>
-                            <span>Web Dashboard</span>
-                            <span>Serial Communication</span>
-                        </div>
-                    </article>
-
-                    <!-- BankCore -->
-                    <article class="project-card">
-                        <p class="project-course">
-                            Object-Oriented Programming · Extended
-                        </p>
-
-                        <figure class="project-image">
-                            <img src="images/bankcore.png" alt="BankCore console screenshot"
-                                onerror="this.closest('figure').remove()">
-                        </figure>
-
-                        <h3>BankCore</h3>
-
-                        <p>
-                            A C++17 console-based banking simulation, extended
-                            from a university OOP group assignment. It supports
-                            savings and checking accounts, deposits,
-                            withdrawals, transfers and transaction histories,
-                            with persistent file storage, interest
-                            calculations, service charges and input
-                            validation.
-                        </p>
-
-                        <a class="project-link" href="https://github.com/maryamBuilds/BankCore" target="_blank"
-                            rel="noopener noreferrer">View on GitHub</a>
-
-                        <div class="project-tags">
-                            <span>C++17</span>
-                            <span>Classes &amp; Objects</span>
-                            <span>Inheritance</span>
-                            <span>Exception Handling</span>
-                            <span>File Handling</span>
-                        </div>
-                    </article>
-
-                    <!-- MyMoneyMap -->
-                    <article class="project-card">
-                        <p class="project-course">
-                            Programming Fundamentals
-                        </p>
-
-                        <figure class="project-image">
-                            <img src="images/mymoneymap.png" alt="MyMoneyMap console screenshot"
-                                onerror="this.closest('figure').remove()">
-                        </figure>
-
-                        <h3>MyMoneyMap</h3>
-
-                        <p>
-                            A console-based personal finance manager developed
-                            in C++. It includes login authentication, expense
-                            management, file handling and financial
-                            summaries, applying programming fundamentals and
-                            structured problem-solving to a practical
-                            budgeting use case.
-                        </p>
-
-                        <a class="project-link" href="https://github.com/maryamBuilds/MyMoneyMap" target="_blank"
-                            rel="noopener noreferrer">View on GitHub</a>
-
-                        <div class="project-tags">
-                            <span>C++</span>
-                            <span>Functions</span>
-                            <span>Structures</span>
-                            <span>File Handling</span>
-                            <span>Input Validation</span>
-                        </div>
-                    </article>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- Experience -->
-        <section class="content-section" id="experience">
-            <div class="section-label">
-                <p>Experience</p>
-            </div>
-
-            <div class="section-content">
-                <h2>Experience</h2>
-
-                <div class="list-item">
-                    <div>
-                        <h3>Freelance Academic &amp; Content Writer</h3>
-
-                        <ul>
-                            <li>Worked on client-based academic and content assignments.</li>
-                            <li>Conducted information gathering, research and content structuring.</li>
-                            <li>Collaborated with senior writers on assigned projects.</li>
-                        </ul>
-                    </div>
-
-                    <p class="organization">Aug 2025 – Aug 2026</p>
-                </div>
-
-                <div class="list-item">
-                    <div>
-                        <h3>Digital Marketing Team Leader</h3>
-
-                        <ul>
-                            <li>Coordinated digital marketing and community activities at Masterminds (remote).</li>
-                            <li>Maintained records of 500+ participants using Excel and Google Sheets.</li>
-                            <li>Supported training coordination and mentored over 150 learners.</li>
-                        </ul>
-                    </div>
-
-                    <p class="organization">Masterminds<br>Jan 2023 – Oct 2023</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Achievements -->
-        <section class="content-section" id="achievements">
-            <div class="section-label">
-                <p>Milestones</p>
-            </div>
-
-            <div class="section-content">
-                <h2>Awards &amp; Achievements</h2>
-
-                <div class="list-item">
-                    <div>
-                        <h3>1st Position, Alibaba Cloud AI Hackathon Pakistan 2026</h3>
-
-                        <p>
-                            Won the Education Track at the national final as
-                            team lead of EduInsight AI.
-                        </p>
-
-                        <figure class="item-image">
-                            <img src="images/alibaba-hackathon.jpg" alt="Receiving 1st place at Alibaba Cloud AI Hackathon Pakistan 2026"
-                                onerror="this.closest('figure').remove()">
-                        </figure>
-                    </div>
-
-                    <p class="status">1st Place</p>
-                </div>
-
-                <div class="list-item">
-                    <div>
-                        <h3>STFS Batch 6 National Scholar</h3>
-
-                        <p>
-                            Selected among approximately 500 scholars from
-                            around 36,000 applicants for the Science Talent
-                            Farming Scheme. Through the programme, I took part
-                            in STEM training sessions, scientific seminars and
-                            study tours, including visits to NUST, NARC and
-                            PINSTECH.
-                        </p>
-
-                        <figure class="item-image">
-                            <img src="images/stfs.jpg" alt="STFS study tour"
-                                onerror="this.closest('figure').remove()">
-                        </figure>
-                    </div>
-
-                    <p class="organization">
-                        Pakistan Science Foundation
-                    </p>
-                </div>
-
-                <div class="list-item">
-                    <div>
-                        <h3>Honhaar Scholarship</h3>
-
-                        <p>
-                            Recipient of an undergraduate tuition scholarship.
-                        </p>
-                    </div>
-
-                    <p class="organization">Undergraduate</p>
-                </div>
-
-                <div class="list-item">
-                    <div>
-                        <h3>Commodification of the Self in Digital Culture</h3>
-
-                        <p>
-                            A 17-page research-based paper examining digital
-                            identity and self-presentation in contemporary
-                            digital culture. Achieved an A+ and the highest
-                            final assessment marks in the course.
-                        </p>
-                    </div>
-
-                    <p class="organization">Expository Writing · A+</p>
-                </div>
-
-                <div class="list-item">
-                    <div>
-                        <h3>Bano Qabil AI Hackathon 2026</h3>
-
-                        <p>
-                            Selected to participate in the AI hackathon
-                            organised by Alkhidmat Foundation Pakistan,
-                            gaining practical experience in problem-solving,
-                            idea development and teamwork.
-                        </p>
-                    </div>
-
-                    <p class="organization">Alkhidmat Foundation</p>
-                </div>
-
-                <div class="list-item">
-                    <div>
-                        <h3>ICSC 2026</h3>
-
-                        <p>
-                            Qualified for the official qualification round,
-                            gaining experience in an online competition-based
-                            examination.
-                        </p>
-                    </div>
-
-                    <p class="organization">
-                        Qualification Round
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Leadership -->
-        <section class="content-section" id="leadership">
-            <div class="section-label">
-                <p>Leadership</p>
-            </div>
-
-            <div class="section-content">
-                <h2>Leadership &amp; Activities</h2>
-
-                <div class="list-item">
-                    <div>
-                        <h3>Girls Representative, BSCS 3C</h3>
-
-                        <p>
-                            Represent female students in class-related
-                            academic matters, facilitate communication with
-                            faculty and share academic opportunities with
-                            classmates.
-                        </p>
-                    </div>
-
-                    <p class="organization">MNS University of Agriculture<br>2026 – 2027</p>
-                </div>
-
-                <div class="list-item">
-                    <div>
-                        <h3>Cricket Team Captain</h3>
-
-                        <p>
-                            Intermediate Part I: secured 1st position and a
-                            gold medal. Intermediate Part II: served as team
-                            captain and led the team to 1st position and a
-                            gold medal.
-                        </p>
-
-                        <figure class="item-image">
-                            <img src="images/cricket.jpg" alt="KIPS College cricket team with gold medals"
-                                onerror="this.closest('figure').remove()">
-                        </figure>
-                    </div>
-
-                    <p class="organization">KIPS College</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Certifications -->
-        <section class="content-section" id="certifications">
-            <div class="section-label">
-                <p>Learning</p>
-            </div>
-
-            <div class="section-content">
-                <h2>Training &amp; Certifications</h2>
-
-                <div class="list-item">
-                    <div>
-                        <h3>CATCH_VR Digital Twin Bootcamp</h3>
-
-                        <p>
-                            Training and practical sessions covering
-                            Augmented Reality, Virtual Reality, Internet of
-                            Things and Digital Twin technologies. Developed
-                            SmartBatti as a team capstone prototype.
-                        </p>
-
-                        <figure class="item-image">
-                            <img src="images/catchvr-certificate.jpg" alt="CATCH_VR Digital Twin Bootcamp certificate"
-                                onerror="this.closest('figure').remove()">
-                        </figure>
-                    </div>
-
-                    <p class="organization">GIK Institute, Topi<br>October 2026</p>
-                </div>
-
-                <div class="list-item">
-                    <div>
-                        <h3>Google Data Analytics</h3>
-
-                        <p>
-                            Professional certificate covering foundational
-                            concepts in data preparation, analysis and
-                            presentation.
-                        </p>
-
-                        <figure class="item-image">
-                            <img src="images/google-data-analytics.jpg" alt="Google Data Analytics certificate"
-                                onerror="this.closest('figure').remove()">
-                        </figure>
-                    </div>
-
-                    <p class="organization">Google · 2025</p>
-                </div>
-
-                <div class="list-item">
-                    <div>
-                        <h3>Google AI Essentials</h3>
-
-                        <p>
-                            Foundational course exploring the practical and
-                            responsible use of AI tools.
-                        </p>
-
-                        <figure class="item-image">
-                            <img src="images/google-ai-essentials.jpg" alt="Google AI Essentials certificate"
-                                onerror="this.closest('figure').remove()">
-                        </figure>
-                    </div>
-
-                    <p class="organization">Google · 2025</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Skills -->
-        <section class="content-section" id="skills">
-            <div class="section-label">
-                <p>Knowledge</p>
-            </div>
-
-            <div class="section-content">
-                <h2>Skills</h2>
-
-                <div class="skills-grid">
-
-                    <div class="skill-group">
-                        <h3>Programming</h3>
-                        <p>C++</p>
-                        <p>Python</p>
-                        <p>JavaScript</p>
-                    </div>
-
-                    <div class="skill-group">
-                        <h3>Web Development</h3>
-                        <p>HTML, CSS</p>
-                        <p>React, TypeScript</p>
-                        <p>Vite</p>
-                    </div>
-
-                    <div class="skill-group">
-                        <h3>Computer Science</h3>
-                        <p>Object-Oriented Programming</p>
-                        <p>Data Structures and Algorithms</p>
-                        <p>Database Fundamentals</p>
-                        <p>Computer Networks</p>
-                    </div>
-
-                    <div class="skill-group">
-                        <h3>AI &amp; Data</h3>
-                        <p>AI API Integration</p>
-                        <p>NLP Fundamentals</p>
-                        <p>Data Analysis</p>
-                        <p>Excel, Google Sheets</p>
-                    </div>
-
-                    <div class="skill-group">
-                        <h3>Hardware &amp; IoT</h3>
-                        <p>Arduino, LDR Sensors</p>
-                        <p>Microcontroller Interfacing</p>
-                        <p>Serial Communication</p>
-                        <p>Basic Electronics</p>
-                    </div>
-
-                    <div class="skill-group">
-                        <h3>Development Tools</h3>
-                        <p>Git, GitHub</p>
-                        <p>VS Code, Vercel</p>
-                        <p>Google Colab, Jupyter Notebook</p>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- Research interests -->
-        <section class="content-section" id="interests">
-            <div class="section-label">
-                <p>Research</p>
-            </div>
-
-            <div class="section-content">
-                <h2>Research Interests</h2>
-
-                <div class="skills-grid">
-                    <div class="skill-group">
-                        <h3>Intelligent &amp; Data-Driven Systems</h3>
-                        <p>Data Science, Artificial Intelligence, Machine Learning</p>
-                    </div>
-
-                    <div class="skill-group">
-                        <h3>Human-Centred Computing</h3>
-                        <p>Human-Computer Interaction, Immersive Technologies, AR/VR</p>
-                    </div>
-
-                    <div class="skill-group">
-                        <h3>Trustworthy &amp; Secure Computing</h3>
-                        <p>Cybersecurity, Privacy, Secure Software Systems</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Gallery (hidden automatically until photos are added) -->
-        <section class="content-section" id="gallery">
-            <div class="section-label">
-                <p>Moments</p>
-            </div>
-
-            <div class="section-content">
-                <h2>Gallery</h2>
-
-                <div class="gallery-grid">
-                    <figure>
-                        <img src="images/gallery-hackathon-team.jpg" alt="EduInsight AI team at the hackathon final"
-                            onerror="this.closest('figure').remove()">
-                        <figcaption>Alibaba Cloud AI Hackathon final, 2026</figcaption>
-                    </figure>
-
-                    <figure>
-                        <img src="images/gallery-gik.jpg" alt="CATCH_VR bootcamp at GIK Institute"
-                            onerror="this.closest('figure').remove()">
-                        <figcaption>CATCH_VR bootcamp, GIK Institute</figcaption>
-                    </figure>
-
-                    <figure>
-                        <img src="images/gallery-stfs.jpg" alt="STFS study tour"
-                            onerror="this.closest('figure').remove()">
-                        <figcaption>PSF STFS study tour</figcaption>
-                    </figure>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Contact -->
-    <section class="contact-section" id="contact">
-        <div class="contact-heading">
-            <p class="eyebrow">Contact</p>
-            <h2>Contact</h2>
-        </div>
-
-        <div class="contact-details">
-            <div class="contact-item">
-                <p class="contact-label">Email</p>
-
-                <a href="mailto:sajdamaryam6@gmail.com">
-                    sajdamaryam6@gmail.com
-                </a>
-            </div>
-
-            <div class="contact-item">
-                <p class="contact-label">GitHub</p>
-
-                <a href="https://github.com/maryamBuilds" target="_blank" rel="noopener noreferrer">
-                    github.com/maryamBuilds
-                </a>
-            </div>
-
-            <div class="contact-item">
-                <p class="contact-label">LinkedIn</p>
-
-                <a href="https://www.linkedin.com/in/sajda-maryam-a003b5365" target="_blank" rel="noopener noreferrer">
-                    linkedin.com/in/sajda-maryam
-                </a>
-            </div>
-
-            <div class="contact-item">
-                <p class="contact-label">CV</p>
-
-                <a href="Sajda-Maryam-CV.pdf" download>
-                    Download CV (PDF)
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <p>Sajda Maryam</p>
-
-        <p class="closing-line">
-            Building my foundations with curiosity, consistency and purpose.
-        </p>
-    </footer>
-
-    <script>
-        // Hide the gallery until at least one photo is uploaded
-        window.addEventListener('load', function () {
-            var gallery = document.getElementById('gallery');
-            if (gallery && !gallery.querySelector('img')) {
-                gallery.remove();
-            }
-        });
-    </script>
-
+<main>
+
+  <header>
+    <div class="avatar">
+      <img src="SajdaMaryam.jpeg" alt="Sajda Maryam" onerror="this.outerHTML='<span>SM</span>'" />
+    </div>
+    <div>
+      <h1>Sajda Maryam</h1>
+      <div class="role mono">CS undergrad · human-centred AI<span class="cursor">_</span></div>
+    </div>
+  </header>
+
+  <nav class="links">
+    <a href="https://github.com/maryamBuilds" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+    <span class="dot"></span>
+    <a href="https://www.linkedin.com/in/sajda-maryam-a003b5365" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+    <span class="dot"></span>
+    <!-- Replace YOUR-X-HANDLE with your X username -->
+    <a href="https://x.com/YOUR-X-HANDLE" aria-label="X" title="X" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+    <span class="dot"></span>
+    <a href="mailto:sajdamaryam6@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
+    <span class="dot"></span>
+    <!-- Replace with your blog / Medium / Substack link -->
+    <a href="https://YOUR-BLOG-LINK" aria-label="Blog" title="Blog" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20 5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1z"/></svg></a>
+  </nav>
+
+  <p class="intro reveal">
+    I'm a second-year <b>Computer Science</b> student at MNS University of Agriculture, Multan, Pakistan.
+    I build <b>AI-assisted software</b> that's designed around the people who use it, and I'm exploring
+    <b>human–computer interaction</b>, <b>AR/VR</b> and <b>digital twins</b>.
+  </p>
+
+  <section class="reveal">
+    <h2>Projects</h2>
+
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">EduInsight AI</span>
+        <span class="tag win">🏆 1st place · Alibaba Cloud AI Hackathon 2026</span>
+      </div>
+      <p>Multilingual student-feedback platform for universities that uses LLMs to analyse sentiment, summarise feedback and track institutional follow-up. I led a two-person team.</p>
+      <div class="actions">
+        <a href="https://github.com/maryamBuilds/EduInSight" target="_blank" rel="noopener">code ↗</a>
+        <a href="https://drive.google.com/file/d/1ilnUpFBzVRSfQ9hhDX-NYcPEMiaputdC/view" target="_blank" rel="noopener">demo ▶</a>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">SmartBatti</span>
+        <span class="tag">Erasmus+ CATCH_VR · GIK Institute</span>
+      </div>
+      <p>Real-time smart-lighting digital twin: an Arduino with a light sensor drives an LED that's mirrored live on a web dashboard.</p>
+      <div class="actions">
+        <a href="https://drive.google.com/file/d/1Z5sNZq8BIKm5Z_Pme6-r4rsTTe2dqvBG/view" target="_blank" rel="noopener">demo ▶</a>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">BankCore</span>
+        <span class="tag">C++17</span>
+      </div>
+      <p>Banking simulation with savings and checking accounts, transfers, interest and persistent storage.</p>
+      <div class="actions">
+        <a href="https://github.com/maryamBuilds/BankCore" target="_blank" rel="noopener">code ↗</a>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">MyMoneyMap</span>
+        <span class="tag">C++</span>
+      </div>
+      <p>Personal finance manager with login, expense tracking and financial summaries.</p>
+      <div class="actions">
+        <a href="https://github.com/maryamBuilds/MyMoneyMap" target="_blank" rel="noopener">code ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2>Research</h2>
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">Leaf Extraction of Neem (<i>Azadirachta indica</i>)</span>
+        <span class="tag">PSF STFS · 2024</span>
+      </div>
+      <p>Supervised lab research conducted in 2024 under Dr. Javed Ahmad, Bahauddin Zakariya University, as part of the Pakistan Science Foundation STFS programme.</p>
+      <div class="actions">
+        <a href="https://drive.google.com/file/d/1tWgqXbJtWqoPKpUeSxAD99FxjY5lwfYh/view" target="_blank" rel="noopener">read ↗</a>
+      </div>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">Commodification of the Self in Digital Culture</span>
+        <span class="tag">2026</span>
+      </div>
+      <p>17-page paper on digital identity and self-presentation online. Graded A+, with the highest marks in the course.</p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2>Highlights</h2>
+    <ul class="list">
+      <li><b>1st place</b>, Alibaba Cloud AI Hackathon Pakistan 2026, Education Track</li>
+      <li><b>PSF STFS National Scholar</b>: one of ~500 selected from ~36,000 applicants</li>
+      <li><b>Honhaar Scholarship</b>, undergraduate tuition scholarship (2025–29)</li>
+    </ul>
+  </section>
+
+  <section class="reveal">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>languages</dt><dd>C++, Python, JavaScript, TypeScript</dd>
+      <dt>web</dt><dd>React, Vite, HTML/CSS, Supabase, PostgreSQL</dd>
+      <dt>ai &amp; data</dt><dd>LLM APIs, NLP fundamentals, Jupyter, Colab</dd>
+      <dt>hardware</dt><dd>Arduino, sensors, serial communication</dd>
+      <dt>tools</dt><dd>Git, Unity, Vercel, VS Code</dd>
+    </dl>
+  </section>
+
+  <section class="reveal">
+    <h2>Contact</h2>
+    <p class="intro">I'm open to <b>research internships</b> in AI/ML and HCI. The best way to reach me is
+      <a href="mailto:sajdamaryam6@gmail.com">sajdamaryam6@gmail.com</a>.</p>
+  </section>
+
+  <footer>
+    <p><span class="mono">&gt;</span> building with curiosity, consistency and purpose</p>
+    <!-- Same footer.svg used in your GitHub profile README -->
+    <img class="skyline" src="footer.svg" alt="" onerror="this.remove()" />
+  </footer>
+
+</main>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
 </body>
-
 </html>
