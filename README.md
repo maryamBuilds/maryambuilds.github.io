@@ -1,3 +1,5 @@
-# maryambuilds.github.io
-Personal portfolio of Sajda Maryam
-Link: https://maryambuilds.github.io/
+# Personal portfolio of Sajda Maryam
+
+Link: [maryambuilds.github.io][def]
+
+[def]: https://maryambuilds.github.io/
