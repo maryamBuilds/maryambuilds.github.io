@@ -21,9 +21,10 @@
     --blob1: #bfdbfe;    /* top-left glow */
     --blob2: #fecdd3;    /* bottom-right glow */
     --line: #ececec;
+    --zoom: 1;           /* grows on big screens, see the end of the styles */
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overflow-x: hidden; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body {
     background: var(--bg);
     color: var(--muted);
@@ -51,7 +52,9 @@
   .links svg { width: 22px; height: 22px; fill: currentColor; }
   .links .dot { width: 4px; height: 4px; border-radius: 50%; background: #666; }
 
-  .intro { text-align: center; max-width: 720px; margin: 56px auto 0; }
+  .intro { text-align: justify; text-align-last: center; max-width: 780px; margin: 56px auto 0; }
+  .intro a { color: var(--accent); font-weight: 500; }
+  .intro a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
   /* Sections */
   section { margin-top: 64px; }
@@ -77,7 +80,7 @@
 
 
   /* ---- Minimal decorative graphics ---- */
-  body { position: relative; overflow-x: hidden; }
+  body { position: relative; overflow: clip; }
   main { position: relative; z-index: 1; }
   .bg-blob { position: absolute; border-radius: 50%; filter: blur(70px); z-index: 0; pointer-events: none; }
   .bg-blob.one { width: 380px; height: 380px; background: var(--blob1); opacity: .35; top: -140px; left: -120px; }
@@ -113,7 +116,7 @@
   .topnav a:hover, .topnav a.active { color: var(--accent); }
   .topnav a:hover::after, .topnav a.active::after { width: 100%; }
   section { scroll-margin-top: 70px; }
-  @media (max-width: 900px) { .topnav { gap: 18px; font-size: 14px; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; } .topnav::-webkit-scrollbar { display: none; } }
+  @media (max-width: 900px) { .topnav { gap: 18px; font-size: 14px; overflow-x: auto; justify-content: flex-start; justify-content: safe center; scrollbar-width: none; } .topnav::-webkit-scrollbar { display: none; } }
 
 
   /* Items with details */
@@ -137,7 +140,7 @@
   #contact p { text-align: justify; hyphens: auto; }
 
   /* Details modal */
-  dialog { margin: auto; max-height: calc(100vh - 48px); overflow-y: auto; border: none; border-radius: 16px; padding: 0; max-width: 620px; width: calc(100% - 32px); color: var(--muted);
+  dialog { margin: auto; max-height: calc((100vh - 48px) / var(--zoom)); max-height: calc((100dvh - 48px) / var(--zoom)); overflow-y: auto; border: none; border-radius: 16px; padding: 0; max-width: 620px; width: calc(100% - 32px); color: var(--muted);
     box-shadow: 0 24px 60px rgba(15,23,42,.18); font-size: 16px; line-height: 1.7; }
   dialog::backdrop { background: rgba(15,23,42,.35); backdrop-filter: blur(3px); }
   dialog[open] { animation: pop .22s ease; }
@@ -169,7 +172,7 @@
   /* Full-size picture viewer */
   #viewer { max-width: min(1100px, calc(100% - 32px)); width: auto; background: transparent; box-shadow: none; overflow: visible; }
   #viewer::backdrop { background: rgba(15,23,42,.8); }
-  #viewer img { display: block; max-width: 100%; max-height: calc(100vh - 110px); margin: 0 auto; border-radius: 10px; background: #fff; cursor: zoom-out; }
+  #viewer img { display: block; max-width: 100%; max-height: calc((100vh - 110px) / var(--zoom)); max-height: calc((100dvh - 110px) / var(--zoom)); margin: 0 auto; border-radius: 10px; background: #fff; cursor: zoom-out; }
   #viewer p { text-align: center; color: #e5e7eb; font-size: 14px; margin-top: 10px; }
   #viewer .close { all: unset; cursor: pointer; position: fixed; top: 16px; right: 20px; width: 40px; height: 40px; border-radius: 50%;
     display: grid; place-items: center; font-size: 26px; color: #fff; background: rgba(255,255,255,.12); }
@@ -177,6 +180,7 @@
 
   footer { margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--line); text-align: center; font-size: 15px; color: var(--light); }
 
+  @media (max-width: 860px) { .intro br { display: none; } }
   @media (max-width: 680px) {
     main { padding-top: 40px; }
     header { flex-direction: column; gap: 22px; }
@@ -184,8 +188,24 @@
     h1 { font-size: 42px; }
     h2 { font-size: 30px; }
     body { font-size: 17px; }
-    .intro { margin-top: 36px; }
+    .intro { margin-top: 36px; text-align: center; text-wrap: balance; }
+    .sum, #contact p, .dlg p { text-align: left; }
+    .item-head { flex-wrap: nowrap; }
+    .item-head .badge { white-space: nowrap; flex-shrink: 0; margin-right: 0; }
+    .dlg { padding: 24px 20px 22px; }
+    .dlg h3 { font-size: 26px; overflow-wrap: anywhere; }
   }
+  @media (max-width: 360px) {
+    main { padding-left: 18px; padding-right: 18px; }
+    h1 { font-size: 36px; }
+    h2 { font-size: 27px; }
+  }
+
+  /* Big screens: scale the whole page up */
+  body { zoom: var(--zoom); }
+  @media (min-width: 1800px) { :root { --zoom: 1.15; } }
+  @media (min-width: 2400px) { :root { --zoom: 1.4; } }
+  @media (min-width: 3400px) { :root { --zoom: 2; } }
 </style>
 </head>
 <body>
@@ -228,11 +248,7 @@
     </div>
   </header>
 
-  <p class="intro">
-    I'm Sajda Maryam, a <b>Computer Science student</b> from Pakistan, and <b>co-founder of Relay Labs</b>.
-    I like building <b>AI-assisted software</b> for people, and I keep learning along the way,
-    right now in <b>HCI</b>, AR/VR and digital twins.
-  </p>
+  <p class="intro">I'm a <b>Computer Science student</b> at <a href="https://mnsuam.edu.pk/" target="_blank" rel="noopener" title="MNS University of Agriculture, Multan">MNSUAM</a> and <b>co-founder of Relay Labs</b>. <br>I build <b>AI-assisted software</b> and work across web and data.</p>
 
   <section id="projects">
     <h2>Projects</h2>
